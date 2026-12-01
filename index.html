@@ -9,19 +9,21 @@
     body {
       margin: 0;
       background: #fff7f9;
-      color: #3a2229;
+      color: #3a2028;
       font-family: Arial, sans-serif;
       line-height: 1.65;
     }
     a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1050px, 92%); margin: auto; }
+    .wrap { width: min(1060px, 92%); margin: auto; }
+
     header {
-      background: #ffffff;
-      border-bottom: 1.5px solid #e7c27d;
-      padding: 16px 0;
+      background: rgba(255, 250, 252, 0.94);
+      border-bottom: 1.5px solid #dfb25d;
+      padding: 14px 0;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      backdrop-filter: blur(8px);
     }
     .nav {
       display: flex;
@@ -30,230 +32,300 @@
       gap: 12px;
       flex-wrap: wrap;
     }
+    .top-left-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .yt-style-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff3f6;
+      border: 1.5px solid #d9a74a;
+      color: #6d1f38;
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .yt-icon {
+      width: 28px;
+      height: 20px;
+      background: linear-gradient(135deg, #d84b76, #b32c56);
+      border: 1px solid #e4b862;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .yt-play {
+      width: 0;
+      height: 0;
+      margin-right: -1px;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-right: 7px solid #fff8ea;
+    }
+    .top-pkg-note {
+      font-size: 13px;
+      font-weight: bold;
+      color: #6e2940;
+      background: #fff8ea;
+      border: 1px solid #e2b762;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: bold;
-      color: #8f2d4d;
-      font-size: 20px;
+      color: #7c213e;
+      font-size: 18px;
     }
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ffe2eb, #f7bfd1);
-      border: 1.5px solid #d4a349;
+    .nav-actions {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: bold;
-      color: #7c2441;
-      text-align: center;
-      line-height: 1.1;
-      box-shadow: 0 0 0 2px #fff6e5;
-    }
-    .links {
-      display: flex;
-      gap: 18px;
-      color: #6e4854;
-      font-size: 14px;
-      font-weight: bold;
+      gap: 8px;
     }
     .btn {
-      background: linear-gradient(135deg, #d85b83, #be446b);
+      background: linear-gradient(135deg, #d4557e, #b53860);
       color: #ffffff;
-      border: 1px solid #d6a449;
+      border: 1.5px solid #dfb056;
       padding: 11px 18px;
       font-weight: bold;
       cursor: pointer;
-      border-radius: 10px;
+      border-radius: 12px;
       display: inline-block;
+      box-shadow: 0 4px 14px rgba(181, 56, 96, 0.16);
     }
     .btn:hover { filter: brightness(0.96); }
     .btn.out {
-      background: #fff8fa;
-      color: #a63459;
-      border: 1.5px solid #dfae56;
+      background: #fff9fb;
+      color: #8f2648;
+      border: 1.5px solid #dfb056;
+      box-shadow: none;
     }
     .lang, .cart-btn {
-      background: #fff9ec;
-      color: #5c3720;
-      border: 1.5px solid #dfb15b;
+      background: #fff8ea;
+      color: #5a3519;
+      border: 1.5px solid #dfb056;
       padding: 8px 12px;
       cursor: pointer;
       border-radius: 10px;
       font-weight: bold;
     }
-    section { padding: 54px 0; }
-    .hero-grid {
+
+    section { padding: 48px 0; }
+    .hero-panel {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 244, 248, 0.92));
+      border: 1.5px solid #dfb056;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(168, 86, 114, 0.1);
       display: grid;
-      grid-template-columns: 1.2fr 0.9fr;
+      grid-template-columns: 1.25fr 0.85fr;
       gap: 24px;
       align-items: center;
     }
-    .hero-card {
-      background: #ffffff;
-      border: 1.5px solid #e6be74;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 10px 28px rgba(196, 92, 126, 0.08);
-    }
-    .hero-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .icon-circle {
-      width: 66px;
-      height: 66px;
+    .logo-medallion {
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #ffe5ee, #fbc4d6);
-      border: 2px solid #d7a54b;
+      background: radial-gradient(circle at 30% 25%, #ffe9f0, #f6c4d4 72%, #ecc073 100%);
+      border: 2.5px solid #d4a042;
+      box-shadow: 0 0 0 4px rgba(255, 247, 232, 0.9), 0 10px 22px rgba(145, 55, 84, 0.14);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #7a213e;
+      margin: 0 auto 12px;
+      color: #4f2735;
+      text-align: center;
+      padding: 8px;
+    }
+    .logo-sub {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 15px;
       font-weight: bold;
-      font-size: 12px;
-      flex-shrink: 0;
-      box-shadow: 0 0 0 3px #fff8ea;
+      line-height: 1.05;
+      color: #5b2d3d;
     }
-    .pill {
-      display: inline-block;
-      background: #fff7e6;
-      border: 1px solid #e1b55f;
-      color: #8f5b12;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-top: 8px;
+    .logo-zero {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      line-height: 1;
+      color: #6a253c;
+      margin: 2px 0;
     }
-    .note-box {
-      margin-top: 12px;
-      background: #fff9fb;
-      border: 1px dashed #d8a54a;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-      color: #6b4350;
+    .logo-dumbbell {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin: 2px 0 3px;
     }
-    h1 { font-size: 38px; margin: 10px 0; color: #3a2229; }
-    h1 span { color: #c4456e; }
-    h2 { font-size: 28px; margin: 0 0 18px; color: #3a2229; }
-    p { color: #684550; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card {
-      background: #ffffff;
-      border: 1.5px solid #e6be74;
+    .db-plate {
+      width: 5px;
+      height: 11px;
+      background: #4f2735;
+      border-radius: 1.5px;
+    }
+    .db-bar {
+      width: 12px;
+      height: 2.5px;
+      background: #4f2735;
+    }
+
+    h1 { font-size: 36px; margin: 8px 0 12px; color: #3d1f29; }
+    h1 span { color: #b83760; }
+    h2 { font-size: 28px; margin: 0 0 18px; color: #3d1f29; }
+    p { color: #64404c; }
+
+    .packages-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .pkg-box {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+      border: 1.5px solid #dfb056;
+      border-radius: 18px;
       padding: 20px;
-      border-radius: 16px;
-      box-shadow: 0 8px 22px rgba(196, 92, 126, 0.06);
+      box-shadow: 0 10px 24px rgba(176, 92, 120, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .food-tag {
+    .pkg-box.best-seller {
+      border: 2px solid #cfa045;
+      background: linear-gradient(180deg, #fffdf9 0%, #fff3f7 100%);
+      box-shadow: 0 12px 28px rgba(207, 160, 69, 0.22);
+    }
+    .best-badge {
       display: inline-block;
-      background: #ffe8f0;
-      border: 1px solid #e5b762;
-      color: #8f2d4d;
+      background: linear-gradient(135deg, #e5ba63, #c89432);
+      color: #2f1b06;
       font-size: 12px;
       font-weight: bold;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
       width: fit-content;
+      border: 1px solid #f7dfab;
     }
-    .card h3 { margin: 0 0 8px; color: #4a2430; }
-    .price { color: #9c6216; font-weight: bold; font-size: 19px; margin: 12px 0; }
+    .pkg-box h3 { margin: 0 0 8px; color: #471f2c; font-size: 20px; }
+    .price {
+      color: #8c540c;
+      font-weight: bold;
+      font-size: 21px;
+      margin: 14px 0;
+      background: #fff8e8;
+      border: 1px solid #e7c072;
+      padding: 6px 12px;
+      border-radius: 10px;
+      width: fit-content;
+    }
     .num { unicode-bidi: isolate; }
+
+    .note-box {
+      margin-top: 12px;
+      background: #fff9fb;
+      border: 1px dashed #d6a446;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      color: #633e4a;
+    }
+
     form {
       display: grid;
       gap: 16px;
-      max-width: 780px;
-      background: #ffffff;
-      border: 1.5px solid #e6be74;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #dfb056;
       padding: 24px;
-      border-radius: 16px;
-      box-shadow: 0 10px 26px rgba(196, 92, 126, 0.07);
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(176, 92, 120, 0.08);
     }
     input, select, textarea {
       width: 100%;
-      padding: 11px;
+      padding: 11px 12px;
       background: #fff9fb;
-      color: #3a2229;
-      border: 1px solid #e4b6c4;
+      color: #3a2028;
+      border: 1.5px solid #e6bac8;
       border-radius: 10px;
       font-family: inherit;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: #d6a449;
+      border-color: #d4a042;
     }
-    textarea { min-height: 95px; }
+    textarea { min-height: 92px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .picker-group {
+
+    .cat-card {
       background: #fff9fb;
-      border: 1px solid #f0cad6;
-      border-radius: 14px;
+      border: 1.5px solid #e7c072;
+      border-radius: 16px;
       padding: 14px;
     }
-    .picker-title {
+    .cat-title {
       font-weight: bold;
-      color: #6f253e;
-      font-size: 15px;
+      color: #6a2139;
+      font-size: 16px;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
-    .picker-grid {
+    .three-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
-    .tile-btn {
+    .food-tile {
       background: #ffffff;
-      border: 1.5px solid #ecc6d2;
+      border: 1.5px solid #ebd0d8;
       border-radius: 12px;
-      padding: 12px 8px;
+      padding: 11px 8px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       text-align: center;
-      color: #4a2430;
+      color: #441e2a;
       font-weight: bold;
       font-size: 13px;
-      transition: 0.15s ease;
+      transition: 0.14s ease;
     }
-    .tile-btn .emoji { font-size: 22px; line-height: 1; }
-    .tile-btn.active {
-      background: #fff4dc;
-      border-color: #cf9938;
-      color: #7c2441;
-      box-shadow: 0 0 0 2px rgba(214, 164, 73, 0.25);
+    .food-tile .ico { font-size: 21px; line-height: 1; }
+    .food-tile.active {
+      background: linear-gradient(180deg, #fff5dc 0%, #ffe9b8 100%);
+      border-color: #c89330;
+      color: #681c35;
+      box-shadow: 0 0 0 2px rgba(212, 160, 66, 0.25);
     }
-    #status { color: #b53860; font-size: 14px; font-weight: bold; min-height: 20px; }
+
+    #status { color: #a82b52; font-size: 14px; font-weight: bold; min-height: 20px; }
     footer {
-      border-top: 1.5px solid #e7c27d;
-      background: #ffffff;
-      padding: 22px 0;
-      color: #77515d;
+      border-top: 1.5px solid #dfb056;
+      background: #fff9fb;
+      padding: 20px 0;
+      color: #704956;
       font-size: 13px;
     }
+
     .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(58, 34, 41, 0.45);
+      background: rgba(58, 32, 40, 0.45);
       justify-content: center;
       align-items: center;
       padding: 16px;
@@ -263,7 +335,7 @@
     .modal-box {
       width: min(460px, 100%);
       background: #ffffff;
-      border: 1.5px solid #e6be74;
+      border: 1.5px solid #dfb056;
       border-radius: 16px;
       padding: 20px;
     }
@@ -273,13 +345,13 @@
       align-items: center;
       gap: 10px;
       padding: 10px 0;
-      border-bottom: 1px solid #f6dce4;
+      border-bottom: 1px solid #f5dce4;
       font-size: 14px;
     }
     .remove-btn {
       background: #fff2f6;
-      color: #b8355c;
-      border: 1px solid #ebb4c5;
+      color: #a82b52;
+      border: 1px solid #e6b4c3;
       padding: 4px 8px;
       cursor: pointer;
       border-radius: 6px;
@@ -291,33 +363,31 @@
       margin-top: 16px;
       flex-wrap: wrap;
     }
+
     [dir="ltr"] body { text-align: left; }
-    @media (max-width: 820px) {
-      .hero-grid { grid-template-columns: 1fr; }
+    @media (max-width: 860px) {
+      .hero-panel, .packages-row { grid-template-columns: 1fr; }
     }
-    @media (max-width: 760px) {
-      .grid, .row, .picker-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 480px) {
-      .picker-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
-      .tile-btn { padding: 9px 5px; font-size: 11px; }
-      .tile-btn .emoji { font-size: 18px; }
+    @media (max-width: 680px) {
+      .row { grid-template-columns: 1fr; }
+      .three-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+      .food-tile { padding: 9px 5px; font-size: 11.5px; }
+      .food-tile .ico { font-size: 18px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#">
-        <span class="brand-badge">0 → FIT</span>
-        <span>From 0 to Fit</span>
-      </a>
-      <div class="links">
-        <a href="#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
-        <a href="#features" data-ar="مميزات الخطط" data-en="Why Our Plans">مميزات الخطط</a>
-        <a href="#order" data-ar="اطلب خطتك" data-en="Order Plan">اطلب خطتك</a>
+      <div class="top-left-group">
+        <a class="yt-style-btn" href="#packages">
+          <span class="yt-icon"><span class="yt-play"></span></span>
+          <span data-ar="دليل الباقات" data-en="Package Guide">دليل الباقات</span>
+        </a>
+        <span class="top-pkg-note" data-ar="3 باقات متوازنة: التهيئة للحمل • الحوامل • ما بعد الولادة" data-en="3 Balanced Plans: Pre-Pregnancy • Pregnancy • Postpartum">3 باقات متوازنة: التهيئة للحمل • الحوامل • ما بعد الولادة</span>
       </div>
-      <div>
+
+      <div class="nav-actions">
         <button class="cart-btn" id="openCartBtn" type="button">
           <span data-ar="السلة:" data-en="Cart:">السلة:</span>
           <strong id="cart">0</strong>
@@ -328,27 +398,27 @@
   </header>
 
   <section>
-    <div class="wrap hero-grid">
+    <div class="wrap hero-panel">
       <div>
         <h1 id="heroTitle">خطوات ناعمة وخفيفة <span>لتوازنك وراحتك.</span></h1>
-        <p data-ar="خطط غذائية وتمارين مختارة بعناية من الأكل المتوفر مع مراعاة آلام الظهر، للتهيئة للحمل، فترة الحمل، وما بعد الولادة بأسعار ميسّرة وتواصل مباشر عبر الإيميل." data-en="Light, practical plans using available foods and back-friendly exercises for pre-pregnancy prep, pregnancy, and postpartum, with email follow-up.">خطط غذائية وتمارين مختارة بعناية من الأكل المتوفر مع مراعاة آلام الظهر، للتهيئة للحمل، فترة الحمل، وما بعد الولادة بأسعار ميسّرة وتواصل مباشر عبر الإيميل.</p>
-        <a class="btn" href="#packages" data-ar="تصفح الباقات" data-en="Explore packages">تصفح الباقات</a>
+        <p data-ar="اختاري الباقة المناسبة لكِ من المربعات بالأسفل، ثم حددي الأكل المتوفر بالبيت والأمراض المزمنة أو ألم الظهر لنرتب خطتك بأسلوب عملي ومريح." data-en="Choose your plan from the cards below, then pick available home foods and any chronic conditions or back pain for a practical routine.">اختاري الباقة المناسبة لكِ من المربعات بالأسفل، ثم حددي الأكل المتوفر بالبيت والأمراض المزمنة أو ألم الظهر لنرتب خطتك بأسلوب عملي ومريح.</p>
+        <a class="btn" href="#packages" data-ar="اختاري باقتك" data-en="Choose Your Plan">اختاري باقتك</a>
+        <div class="note-box" data-ar="تنويه: الخطط المقدمة هي خطط تنظيم غذائي وتمارين عامة/إرشادية وليست استشارة طبية أو علاجية، ويُفضّل مراجعة طبيبكِ أو أخصائي العلاج الطبيعي في حال وجود أي حالة صحية أو مرض مزمن." data-en="Note: Plans are general nutrition and exercise guides, not medical or clinical advice. Consult your doctor or specialist for medical or chronic conditions.">تنويه: الخطط المقدمة هي خطط تنظيم غذائي وتمارين عامة/إرشادية وليست استشارة طبية أو علاجية، ويُفضّل مراجعة طبيبكِ أو أخصائي العلاج الطبيعي في حال وجود أي حالة صحية أو مرض مزمن.</div>
       </div>
 
-      <div class="hero-card">
-        <div class="hero-top">
-          <div class="icon-circle">
-            <span>FROM</span>
-            <span>0 → FIT</span>
-          </div>
-          <div>
-            <strong style="font-size:17px; color:#47222e;" data-ar="خطة من أكل بيتك وعلى قد ظهرك" data-en="Available Foods & Back-Safe Moves">خطة من أكل بيتك وعلى قد ظهرك</strong>
-            <div style="font-size:13px; color:#7a515e;" data-ar="اختيارات سريعة بالأيقونات + مراعاة ألم الظهر" data-en="Quick icon choices + back-friendly care">اختيارات سريعة بالأيقونات + مراعاة ألم الظهر</div>
-          </div>
+      <div style="text-align:center;">
+        <div class="logo-medallion" aria-label="from 0 to fit">
+          <span class="logo-sub">from</span>
+          <span class="logo-zero">0</span>
+          <span class="logo-dumbbell">
+            <span class="db-plate"></span>
+            <span class="db-bar"></span>
+            <span class="db-plate"></span>
+          </span>
+          <span class="logo-sub">to fit</span>
         </div>
-        <p style="margin:0; font-size:14px;" data-ar="نرتب لكِ الخطة حسب الأكل المتوفر عندكِ ونختار التمارين بعناية لمن تعاني من ألم الظهر، ثم نكمل التفاصيل عبر الإيميل." data-en="We tailor your plan around available foods and choose exercises carefully for back discomfort, then follow up by email.">نرتب لكِ الخطة حسب الأكل المتوفر عندكِ ونختار التمارين بعناية لمن تعاني من ألم الظهر، ثم نكمل التفاصيل عبر الإيميل.</p>
-        <span class="pill" data-ar="ثيم وردي ولمسات ذهبية • متابعة عبر الإيميل" data-en="Pink & Gold Theme • Email Follow-up">ثيم وردي ولمسات ذهبية • متابعة عبر الإيميل</span>
-        <div class="note-box" data-ar="تنويه: الخطط المقدمة هي خطط تنظيم غذائي وتمارين عامة/إرشادية وليست استشارة طبية أو علاجية، ويُفضّل مراجعة طبيبكِ أو أخصائي العلاج الطبيعي في حال وجود أي حالة صحية." data-en="Note: Plans are general nutrition and exercise guides, not medical or clinical advice. Consult your doctor or specialist for medical conditions.">تنويه: الخطط المقدمة هي خطط تنظيم غذائي وتمارين عامة/إرشادية وليست استشارة طبية أو علاجية، ويُفضّل مراجعة طبيبكِ أو أخصائي العلاج الطبيعي في حال وجود أي حالة صحية.</div>
+        <div style="font-weight:bold; color:#5b2638; font-size:15px;" data-ar="خطة من أكل بيتك وعلى قد ظهرك" data-en="Available Home Foods & Back-Safe Moves">خطة من أكل بيتك وعلى قد ظهرك</div>
+        <div style="font-size:13px; color:#754e5b;" data-ar="اختيار سريع بالأيقونات + متابعة عبر الإيميل" data-en="Quick icon selection + email follow-up">اختيار سريع بالأيقونات + متابعة عبر الإيميل</div>
       </div>
     </div>
   </section>
@@ -356,64 +426,39 @@
   <section id="packages">
     <div class="wrap">
       <h2 data-ar="الباقات" data-en="Packages">الباقات</h2>
-      <div class="grid">
-        <div class="card">
+      <div class="packages-row">
+        <div class="pkg-box best-seller">
           <div>
-            <span class="food-tag" data-ar="🥗 كورتيزول وإنسولين" data-en="🥗 Cortisol & Insulin">🥗 كورتيزول وإنسولين</span>
+            <span class="best-badge" data-ar="⭐ الأكثر مبيعاً" data-en="⭐ Best Seller">⭐ الأكثر مبيعاً</span>
             <h3 data-ar="باقة التهيئة للحمل" data-en="Pre-Pregnancy Prep Pack">باقة التهيئة للحمل</h3>
-            <p data-ar="تركز على دعم توازن الكورتيزول والإنسولين بأكل متوفر وبسيط مع تمارين خفيفة تراعي راحة الظهر وتهيئ الجسم قبل الحمل." data-en="Supports cortisol and insulin balance using available foods and gentle, back-friendly exercises before pregnancy.">تركز على دعم توازن الكورتيزول والإنسولين بأكل متوفر وبسيط مع تمارين خفيفة تراعي راحة الظهر وتهيئ الجسم قبل الحمل.</p>
+            <p data-ar="تدعم توازن الكورتيزول والإنسولين من الأكل المتوفر في البيت مع تمارين خفيفة تراعي راحة الظهر وتهيئ الجسم قبل الحمل." data-en="Supports cortisol and insulin balance from available home foods with gentle, back-friendly exercises before pregnancy.">تدعم توازن الكورتيزول والإنسولين من الأكل المتوفر في البيت مع تمارين خفيفة تراعي راحة الظهر وتهيئ الجسم قبل الحمل.</p>
           </div>
           <div>
             <div class="price"><span class="num">4</span> <span data-ar="د.ك" data-en="KWD">د.ك</span></div>
-            <button class="btn out add" type="button" data-name-ar="باقة التهيئة للحمل" data-name-en="Pre-Pregnancy Prep Pack" data-price="4" data-service-value="Pre-Pregnancy Prep Pack" data-ar="أضف للسلة" data-en="Add to cart">أضف للسلة</button>
+            <button class="btn add" type="button" data-name-ar="باقة التهيئة للحمل" data-name-en="Pre-Pregnancy Prep Pack" data-price="4" data-service-value="Pre-Pregnancy Prep Pack" data-ar="اختيار الباقة وتحديد الأكل" data-en="Select Plan & Foods">اختيار الباقة وتحديد الأكل</button>
           </div>
         </div>
 
-        <div class="card">
+        <div class="pkg-box">
           <div>
-            <span class="food-tag" data-ar="🥑 تغذية الحمل" data-en="🥑 Pregnancy Care">🥑 تغذية الحمل</span>
             <h3 data-ar="باقة الحوامل" data-en="Pregnancy Plan">باقة الحوامل</h3>
-            <p data-ar="تنظيم وجبات مريح من الأكل المتوفر مع تمارين مختارة بعناية تناسب الحمل وتراعي آلام الظهر." data-en="Comfortable meal structure from available foods with carefully selected exercises suited for pregnancy and back comfort.">تنظيم وجبات مريح من الأكل المتوفر مع تمارين مختارة بعناية تناسب الحمل وتراعي آلام الظهر.</p>
+            <p data-ar="تنظيم وجبات مريح من الأكل المتوفر مع تمارين مختارة بعناية تناسب الحمل وتراعي آلام الظهر." data-en="Comfortable meal structure from available home foods with carefully selected exercises suited for pregnancy and back comfort.">تنظيم وجبات مريح من الأكل المتوفر مع تمارين مختارة بعناية تناسب الحمل وتراعي آلام الظهر.</p>
           </div>
           <div>
             <div class="price"><span class="num">2</span> <span data-ar="د.ك" data-en="KWD">د.ك</span></div>
-            <button class="btn out add" type="button" data-name-ar="باقة الحوامل" data-name-en="Pregnancy Plan" data-price="2" data-service-value="Pregnancy Plan" data-ar="أضف للسلة" data-en="Add to cart">أضف للسلة</button>
+            <button class="btn out add" type="button" data-name-ar="باقة الحوامل" data-name-en="Pregnancy Plan" data-price="2" data-service-value="Pregnancy Plan" data-ar="اختيار الباقة وتحديد الأكل" data-en="Select Plan & Foods">اختيار الباقة وتحديد الأكل</button>
           </div>
         </div>
 
-        <div class="card">
+        <div class="pkg-box">
           <div>
-            <span class="food-tag" data-ar="🍓 تعافي وروتين" data-en="🍓 Postpartum & Routine">🍓 تعافي وروتين</span>
             <h3 data-ar="باقة ما بعد الولادة" data-en="Postpartum Plan">باقة ما بعد الولادة</h3>
             <p data-ar="تساعد على تنظيم الأكل والروتين من المتوفر مع تمارين لطيفة تراعي ألم الظهر والعودة التدريجية للنشاط." data-en="Helps organize meals and routine from available items with gentle moves mindful of back discomfort and gradual recovery.">تساعد على تنظيم الأكل والروتين من المتوفر مع تمارين لطيفة تراعي ألم الظهر والعودة التدريجية للنشاط.</p>
           </div>
           <div>
             <div class="price"><span class="num">2</span> <span data-ar="د.ك" data-en="KWD">د.ك</span></div>
-            <button class="btn out add" type="button" data-name-ar="باقة ما بعد الولادة" data-name-en="Postpartum Plan" data-price="2" data-service-value="Postpartum Plan" data-ar="أضف للسلة" data-en="Add to cart">أضف للسلة</button>
+            <button class="btn out add" type="button" data-name-ar="باقة ما بعد الولادة" data-name-en="Postpartum Plan" data-price="2" data-service-value="Postpartum Plan" data-ar="اختيار الباقة وتحديد الأكل" data-en="Select Plan & Foods">اختيار الباقة وتحديد الأكل</button>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="features">
-    <div class="wrap">
-      <h2 data-ar="ليش الخطط مرتبة وسهلة؟" data-en="Why These Plans Work">ليش الخطط مرتبة وسهلة؟</h2>
-      <div class="grid">
-        <div class="card">
-          <span class="food-tag" data-ar="🥣 أكل البيت المتوفر" data-en="🥣 Home Pantry First">🥣 أكل البيت المتوفر</span>
-          <h3 data-ar="حسب الأكل المتوفر" data-en="Based on Available Foods">حسب الأكل المتوفر</h3>
-          <p data-ar="تختارين الأكل المتوفر عندكِ من البروتين والكارب والألياف بضغطة زر بدون تعقيد." data-en="Pick your available protein, carbs, and fiber items in one tap with zero hassle.">تختارين الأكل المتوفر عندكِ من البروتين والكارب والألياف بضغطة زر بدون تعقيد.</p>
-        </div>
-        <div class="card">
-          <span class="food-tag" data-ar="🧘‍♀️ راحة الظهر" data-en="🧘‍♀️ Back Comfort">🧘‍♀️ راحة الظهر</span>
-          <h3 data-ar="تمارين تراعي ألم الظهر" data-en="Back-Friendly Exercises">تمارين تراعي ألم الظهر</h3>
-          <p data-ar="نختار التمارين بعناية لتناسب من تعاني من ألم الظهر وتتجنب الحركات المجهدة." data-en="Exercises are selected carefully for those experiencing back pain, avoiding harsh strain.">نختار التمارين بعناية لتناسب من تعاني من ألم الظهر وتتجنب الحركات المجهدة.</p>
-        </div>
-        <div class="card">
-          <span class="food-tag" data-ar="✨ أسعار خفيفة" data-en="✨ Light Pricing">✨ أسعار خفيفة</span>
-          <h3 data-ar="أسعار خفيفة وتواصل إيميل" data-en="Light Prices & Email Follow-Up">أسعار خفيفة وتواصل إيميل</h3>
-          <p data-ar="أسعار واضحة وميسّرة مع متابعة مباشرة عبر الإيميل لتأكيد التفاصيل وطريقة الدفع." data-en="Clear, light pricing with direct email follow-up to confirm details and payment.">أسعار واضحة وميسّرة مع متابعة مباشرة عبر الإيميل لتأكيد التفاصيل وطريقة الدفع.</p>
         </div>
       </div>
     </div>
@@ -421,10 +466,10 @@
 
   <section id="order">
     <div class="wrap">
-      <h2 data-ar="اطلب خطتك الآن" data-en="Request Your Plan">اطلب خطتك الآن</h2>
+      <h2 data-ar="شنو الأكل المتوفر بالبيت والحالة الصحية؟" data-en="What Home Foods & Health Conditions Do You Have?">شنو الأكل المتوفر بالبيت والحالة الصحية؟</h2>
       <form id="reqForm" action="https://formspree.io/f/xoedgjjd" method="POST">
         <input type="hidden" id="selectedPackageInput" name="selected_package" value="None (Custom request)" />
-        <input type="hidden" id="quickChoicesInput" name="quick_selections" value="" />
+        <input type="hidden" id="quickChoicesInput" name="home_foods_and_health" value="" />
 
         <div class="row">
           <input required name="name" placeholder="الاسم الكامل / Full name" />
@@ -432,64 +477,83 @@
         </div>
 
         <div class="row">
-          <input required name="age" placeholder="العمر / Age (مثال: 26)" />
+          <input required name="age" placeholder="العمر / Age (مثال: 27)" />
           <select id="serviceSelect" name="package">
-            <option value="Pre-Pregnancy Prep Pack">باقة التهيئة للحمل (4 د.ك) / Pre-Pregnancy Prep Pack (4 KWD)</option>
+            <option value="Pre-Pregnancy Prep Pack">باقة التهيئة للحمل — الأكثر مبيعاً (4 د.ك) / Pre-Pregnancy Prep Pack (4 KWD)</option>
             <option value="Pregnancy Plan">باقة الحوامل (2 د.ك) / Pregnancy Plan (2 KWD)</option>
             <option value="Postpartum Plan">باقة ما بعد الولادة (2 د.ك) / Postpartum Plan (2 KWD)</option>
           </select>
         </div>
 
-        <div class="picker-group">
-          <div class="picker-title">
-            <span data-ar="🥩 قائمة البروتين المتوفر (اختاري اللي متوفر):" data-en="🥩 Available Protein (Tap what you have):">🥩 قائمة البروتين المتوفر (اختاري اللي متوفر):</span>
-          </div>
-          <div class="picker-grid" data-group="protein">
-            <button type="button" class="tile-btn" data-val="بيض / Eggs"><span class="emoji">🥚</span><span>بيض</span></button>
-            <button type="button" class="tile-btn" data-val="دجاج / Chicken"><span class="emoji">🍗</span><span>دجاج</span></button>
-            <button type="button" class="tile-btn" data-val="لحم / Meat"><span class="emoji">🥩</span><span>لحم</span></button>
-            <button type="button" class="tile-btn" data-val="سمك أو تونة / Fish or Tuna"><span class="emoji">🐟</span><span>سمك / تونة</span></button>
-            <button type="button" class="tile-btn" data-val="أجبان أو لبن / Cheese or Laban"><span class="emoji">🧀</span><span>أجبان / لبن</span></button>
-            <button type="button" class="tile-btn" data-val="بقوليات / Legumes"><span class="emoji">🫘</span><span>بقوليات</span></button>
+        <div class="cat-card">
+          <div class="cat-title">🍎 <span data-ar="خانة الفواكه المتوفرة:" data-en="Available Fruits:">خانة الفواكه المتوفرة:</span></div>
+          <div class="three-grid" data-group="fruits">
+            <button type="button" class="food-tile" data-val="تفاح / Apple"><span class="ico">🍎</span><span>تفاح</span></button>
+            <button type="button" class="food-tile" data-val="موز / Banana"><span class="ico">🍌</span><span>موز</span></button>
+            <button type="button" class="food-tile" data-val="فراولة / Strawberry"><span class="ico">🍓</span><span>فراولة</span></button>
+            <button type="button" class="food-tile" data-val="برتقال / Orange"><span class="ico">🍊</span><span>برتقال</span></button>
+            <button type="button" class="food-tile" data-val="تمر / Dates"><span class="ico">🌴</span><span>تمر</span></button>
+            <button type="button" class="food-tile" data-val="عنب أو توت / Grapes or Berries"><span class="ico">🍇</span><span>عنب / توت</span></button>
           </div>
         </div>
 
-        <div class="picker-group">
-          <div class="picker-title">
-            <span data-ar="🍞 قائمة الكارب المتوفر (اختاري اللي متوفر):" data-en="🍞 Available Carbs (Tap what you have):">🍞 قائمة الكارب المتوفر (اختاري اللي متوفر):</span>
-          </div>
-          <div class="picker-grid" data-group="carbs">
-            <button type="button" class="tile-btn" data-val="رز / Rice"><span class="emoji">🍚</span><span>رز</span></button>
-            <button type="button" class="tile-btn" data-val="خبز أو توست / Bread or Toast"><span class="emoji">🍞</span><span>خبز / توست</span></button>
-            <button type="button" class="tile-btn" data-val="شوفان / Oats"><span class="emoji">🥣</span><span>شوفان</span></button>
-            <button type="button" class="tile-btn" data-val="بطاطس / Potatoes"><span class="emoji">🥔</span><span>بطاطس</span></button>
-            <button type="button" class="tile-btn" data-val="معكرونة / Pasta"><span class="emoji">🍝</span><span>معكرونة</span></button>
-            <button type="button" class="tile-btn" data-val="تمر أو فواكه / Dates or Fruit"><span class="emoji">🍌</span><span>تمر / فواكه</span></button>
+        <div class="cat-card">
+          <div class="cat-title">🥩 <span data-ar="خانة البروتين المتوفر:" data-en="Available Protein:">خانة البروتين المتوفر:</span></div>
+          <div class="three-grid" data-group="protein">
+            <button type="button" class="food-tile" data-val="بيض / Eggs"><span class="ico">🥚</span><span>بيض</span></button>
+            <button type="button" class="food-tile" data-val="دجاج / Chicken"><span class="ico">🍗</span><span>دجاج</span></button>
+            <button type="button" class="food-tile" data-val="لحم / Meat"><span class="ico">🥩</span><span>لحم</span></button>
+            <button type="button" class="food-tile" data-val="سمك / Fish"><span class="ico">🐟</span><span>سمك</span></button>
+            <button type="button" class="food-tile" data-val="تونة / Tuna"><span class="ico">🥫</span><span>تونة</span></button>
+            <button type="button" class="food-tile" data-val="عدس أو حمص أو فول / Lentils, Chickpeas or Beans"><span class="ico">🫘</span><span>عدس / حمص</span></button>
           </div>
         </div>
 
-        <div class="picker-group">
-          <div class="picker-title">
-            <span data-ar="🥬 قائمة الألياف والخضار والدهون الصحية:" data-en="🥬 Available Fiber, Veggies & Healthy Fats:">🥬 قائمة الألياف والخضار والدهون الصحية:</span>
-          </div>
-          <div class="picker-grid" data-group="fiber">
-            <button type="button" class="tile-btn" data-val="خضار ورقية أو سلطة / Greens or Salad"><span class="emoji">🥗</span><span>خضار / سلطة</span></button>
-            <button type="button" class="tile-btn" data-val="خيار أو طماطم أو كوسا / Cucumber, Tomato, Zucchini"><span class="emoji">🥒</span><span>خيار / طماطم</span></button>
-            <button type="button" class="tile-btn" data-val="زيت زيتون / Olive oil"><span class="emoji">🫒</span><span>زيت زيتون</span></button>
+        <div class="cat-card">
+          <div class="cat-title">🥬 <span data-ar="خانة الخضار المتوفرة:" data-en="Available Vegetables:">خانة الخضار المتوفرة:</span></div>
+          <div class="three-grid" data-group="veggies">
+            <button type="button" class="food-tile" data-val="خيار / Cucumber"><span class="ico">🥒</span><span>خيار</span></button>
+            <button type="button" class="food-tile" data-val="طماطم / Tomato"><span class="ico">🍅</span><span>طماطم</span></button>
+            <button type="button" class="food-tile" data-val="ورقيات أو خس أو جرجير / Greens or Lettuce"><span class="ico">🥬</span><span>ورقيات / خس</span></button>
+            <button type="button" class="food-tile" data-val="كوسا / Zucchini"><span class="ico">🫛</span><span>كوسا</span></button>
+            <button type="button" class="food-tile" data-val="جزر / Carrot"><span class="ico">🥕</span><span>جزر</span></button>
+            <button type="button" class="food-tile" data-val="فلفل بارد أو بروكلي / Bell pepper or Broccoli"><span class="ico">🥦</span><span>فلفل / بروكلي</span></button>
           </div>
         </div>
 
-        <div class="picker-group">
-          <div class="picker-title">
-            <span data-ar="🩺 الظهر والأمراض أو الحالات الصحية:" data-en="🩺 Back Pain & Health Conditions:">🩺 الظهر والأمراض أو الحالات الصحية:</span>
+        <div class="cat-card">
+          <div class="cat-title">🌾 <span data-ar="خانة الكارب والحبوب المتوفرة:" data-en="Available Carbs & Grains:">خانة الكارب والحبوب المتوفرة:</span></div>
+          <div class="three-grid" data-group="carbs">
+            <button type="button" class="food-tile" data-val="رز / Rice"><span class="ico">🍚</span><span>رز</span></button>
+            <button type="button" class="food-tile" data-val="خبز أو صمون / Bread"><span class="ico">🍞</span><span>خبز</span></button>
+            <button type="button" class="food-tile" data-val="شوفان / Oats"><span class="ico">🥣</span><span>شوفان</span></button>
+            <button type="button" class="food-tile" data-val="جرانولا / Granola"><span class="ico">🌾</span><span>جرانولا</span></button>
+            <button type="button" class="food-tile" data-val="بطاطس أو بطاطا حلوة / Potatoes"><span class="ico">🥔</span><span>بطاطس</span></button>
+            <button type="button" class="food-tile" data-val="معكرونة / Pasta"><span class="ico">🍝</span><span>معكرونة</span></button>
           </div>
-          <div class="picker-grid" data-group="health">
-            <button type="button" class="tile-btn" data-val="ألم أسفل أو أعلى الظهر / Back pain"><span class="emoji">🔙</span><span>ألم بالظهر</span></button>
-            <button type="button" class="tile-btn" data-val="تكيس المبايض أو مقاومة الإنسولين / PCOS or Insulin resistance"><span class="emoji">🩺</span><span>تكيس / إنسولين</span></button>
-            <button type="button" class="tile-btn" data-val="غدة درقية / Thyroid"><span class="emoji">🦋</span><span>الغدة الدرقية</span></button>
-            <button type="button" class="tile-btn" data-val="ضغط أو سكر / Blood pressure or Sugar"><span class="emoji">🩸</span><span>ضغط / سكر</span></button>
-            <button type="button" class="tile-btn" data-val="فقر دم / Anemia"><span class="emoji">💊</span><span>فقر دم</span></button>
-            <button type="button" class="tile-btn" data-val="لا يوجد أمراض ولله الحمد / No conditions"><span class="emoji">✨</span><span>لا يوجد</span></button>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-title">🥛 <span data-ar="خانة منتجات الألبان المتوفرة:" data-en="Available Dairy Products:">خانة منتجات الألبان المتوفرة:</span></div>
+          <div class="three-grid" data-group="dairy">
+            <button type="button" class="food-tile" data-val="حليب / Milk"><span class="ico">🥛</span><span>حليب</span></button>
+            <button type="button" class="food-tile" data-val="روب أو زبادي / Yogurt"><span class="ico">🍨</span><span>روب / زبادي</span></button>
+            <button type="button" class="food-tile" data-val="لبن / Laban"><span class="ico">🫙</span><span>لبن</span></button>
+            <button type="button" class="food-tile" data-val="جبن أبيض أو قريش / White Cheese"><span class="ico">🧀</span><span>جبن أبيض</span></button>
+            <button type="button" class="food-tile" data-val="جبن شرائح / Cheese Slices"><span class="ico">🥪</span><span>جبن شرائح</span></button>
+            <button type="button" class="food-tile" data-val="لبنة / Labneh"><span class="ico">🥄</span><span>لبنة</span></button>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-title">🩺 <span data-ar="خانة الأمراض المزمنة والحالات الصحية (ومنها ألم الظهر):" data-en="Chronic Conditions & Health Status (Including Back Pain):">خانة الأمراض المزمنة والحالات الصحية (ومنها ألم الظهر):</span></div>
+          <div class="three-grid" data-group="health">
+            <button type="button" class="food-tile" data-val="ألم بالظهر / Back pain"><span class="ico">🔙</span><span>ألم بالظهر</span></button>
+            <button type="button" class="food-tile" data-val="السكري / Diabetes"><span class="ico">🩸</span><span>السكري</span></button>
+            <button type="button" class="food-tile" data-val="ضغط الدم / High blood pressure"><span class="ico">💓</span><span>ضغط الدم</span></button>
+            <button type="button" class="food-tile" data-val="تكيس المبايض أو مقاومة الإنسولين / PCOS or Insulin resistance"><span class="ico">🩺</span><span>تكيس / إنسولين</span></button>
+            <button type="button" class="food-tile" data-val="الغدة الدرقية / Thyroid"><span class="ico">🦋</span><span>الغدة الدرقية</span></button>
+            <button type="button" class="food-tile" data-val="لا يوجد أمراض مزمنة ولله الحمد / No chronic conditions"><span class="ico">✨</span><span>لا يوجد</span></button>
           </div>
         </div>
 
@@ -502,7 +566,7 @@
           <input name="location" placeholder="مكان الإقامة / Location (داخل أو خارج الكويت)" />
         </div>
 
-        <textarea id="detailsBox" name="details" placeholder="ملاحظات إضافية إذا حابة (أكل تحبينه أو ما تحبينه، وقت التمرين، إلخ)... / Any extra notes..."></textarea>
+        <textarea id="detailsBox" name="details" placeholder="ملاحظات إضافية إذا حابة (أكل إضافي متوفر، وقت يناسبك للتمارين، إلخ)... / Any extra notes..."></textarea>
         <button class="btn" id="sendBtn" type="submit" data-ar="إرسال الطلب" data-en="Send Request">إرسال الطلب</button>
         <div id="status"></div>
       </form>
@@ -540,16 +604,16 @@
     const serviceSelect = document.getElementById("serviceSelect");
 
     function syncQuickChoices() {
-      const groups = ["protein", "carbs", "fiber", "health"];
+      const groups = ["fruits", "protein", "veggies", "carbs", "dairy", "health"];
       const parts = groups.map((g) => {
-        const selected = Array.from(document.querySelectorAll(`.picker-grid[data-group="${g}"] .tile-btn.active`))
+        const selected = Array.from(document.querySelectorAll(`.three-grid[data-group="${g}"] .food-tile.active`))
           .map((btn) => btn.dataset.val);
         return `${g}: ${selected.length ? selected.join("، ") : "None"}`;
       });
       quickChoicesInput.value = parts.join(" | ");
     }
 
-    document.querySelectorAll(".tile-btn").forEach((btn) => {
+    document.querySelectorAll(".food-tile").forEach((btn) => {
       btn.addEventListener("click", () => {
         btn.classList.toggle("active");
         syncQuickChoices();
@@ -676,7 +740,7 @@
         });
         if (res.ok) {
           form.reset();
-          document.querySelectorAll(".tile-btn.active").forEach((el) => el.classList.remove("active"));
+          document.querySelectorAll(".food-tile.active").forEach((el) => el.classList.remove("active"));
           cart.length = 0;
           renderCart();
           syncQuickChoices();
