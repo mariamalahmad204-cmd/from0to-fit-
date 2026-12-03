@@ -17,7 +17,7 @@
     .wrap { width: min(1060px, 92%); margin: auto; }
 
     header {
-      background: rgba(255, 250, 252, 0.94);
+      background: rgba(255, 250, 252, 0.95);
       border-bottom: 1.5px solid #dfb25d;
       padding: 14px 0;
       position: sticky;
@@ -69,22 +69,12 @@
       border-bottom: 4px solid transparent;
       border-right: 7px solid #fff8ea;
     }
-    .top-pkg-note {
+    .top-links {
+      display: flex;
+      gap: 14px;
       font-size: 13px;
       font-weight: bold;
       color: #6e2940;
-      background: #fff8ea;
-      border: 1px solid #e2b762;
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: bold;
-      color: #7c213e;
-      font-size: 18px;
     }
     .nav-actions {
       display: flex;
@@ -119,9 +109,9 @@
       font-weight: bold;
     }
 
-    section { padding: 48px 0; }
+    section { padding: 46px 0; }
     .hero-panel {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 244, 248, 0.92));
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 244, 248, 0.94));
       border: 1.5px solid #dfb056;
       border-radius: 22px;
       padding: 26px;
@@ -132,8 +122,8 @@
       align-items: center;
     }
     .logo-medallion {
-      width: 112px;
-      height: 112px;
+      width: 114px;
+      height: 114px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 25%, #ffe9f0, #f6c4d4 72%, #ecc073 100%);
       border: 2.5px solid #d4a042;
@@ -180,9 +170,9 @@
       background: #4f2735;
     }
 
-    h1 { font-size: 36px; margin: 8px 0 12px; color: #3d1f29; }
+    h1 { font-size: 35px; margin: 8px 0 12px; color: #3d1f29; }
     h1 span { color: #b83760; }
-    h2 { font-size: 28px; margin: 0 0 18px; color: #3d1f29; }
+    h2 { font-size: 27px; margin: 0 0 18px; color: #3d1f29; }
     p { color: #64404c; }
 
     .packages-row {
@@ -231,6 +221,43 @@
       width: fit-content;
     }
     .num { unicode-bidi: isolate; }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .article-card {
+      background: #ffffff;
+      border: 1.5px solid #dfb056;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(176, 92, 120, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .art-tag {
+      display: inline-block;
+      background: #fff7e6;
+      border: 1px solid #e3b760;
+      color: #87500b;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .article-card h3 {
+      margin: 0 0 8px;
+      color: #4a1f2d;
+      font-size: 18px;
+    }
+    .article-card p {
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
 
     .note-box {
       margin-top: 12px;
@@ -325,7 +352,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(58, 32, 40, 0.45);
+      background: rgba(58, 32, 40, 0.48);
       justify-content: center;
       align-items: center;
       padding: 16px;
@@ -333,11 +360,13 @@
     }
     .modal-bg.open { display: flex; }
     .modal-box {
-      width: min(460px, 100%);
+      width: min(520px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
       background: #ffffff;
       border: 1.5px solid #dfb056;
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: 22px;
     }
     .cart-item {
       display: flex;
@@ -366,7 +395,7 @@
 
     [dir="ltr"] body { text-align: left; }
     @media (max-width: 860px) {
-      .hero-panel, .packages-row { grid-template-columns: 1fr; }
+      .hero-panel, .packages-row, .articles-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
       .row { grid-template-columns: 1fr; }
@@ -384,7 +413,11 @@
           <span class="yt-icon"><span class="yt-play"></span></span>
           <span data-ar="دليل الباقات" data-en="Package Guide">دليل الباقات</span>
         </a>
-        <span class="top-pkg-note" data-ar="3 باقات متوازنة: التهيئة للحمل • الحوامل • ما بعد الولادة" data-en="3 Balanced Plans: Pre-Pregnancy • Pregnancy • Postpartum">3 باقات متوازنة: التهيئة للحمل • الحوامل • ما بعد الولادة</span>
+        <div class="top-links">
+          <a href="#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
+          <a href="#articles" data-ar="مقالات صحية" data-en="Articles">مقالات صحية</a>
+          <a href="#order" data-ar="اطلب خطتك" data-en="Order Plan">اطلب خطتك</a>
+        </div>
       </div>
 
       <div class="nav-actions">
@@ -403,7 +436,7 @@
         <h1 id="heroTitle">خطوات ناعمة وخفيفة <span>لتوازنك وراحتك.</span></h1>
         <p data-ar="اختاري الباقة المناسبة لكِ من المربعات بالأسفل، ثم حددي الأكل المتوفر بالبيت والأمراض المزمنة أو ألم الظهر لنرتب خطتك بأسلوب عملي ومريح." data-en="Choose your plan from the cards below, then pick available home foods and any chronic conditions or back pain for a practical routine.">اختاري الباقة المناسبة لكِ من المربعات بالأسفل، ثم حددي الأكل المتوفر بالبيت والأمراض المزمنة أو ألم الظهر لنرتب خطتك بأسلوب عملي ومريح.</p>
         <a class="btn" href="#packages" data-ar="اختاري باقتك" data-en="Choose Your Plan">اختاري باقتك</a>
-        <div class="note-box" data-ar="تنويه: الخطط المقدمة هي خطط تنظيم غذائي وتمارين عامة/إرشادية وليست استشارة طبية أو علاجية، ويُفضّل مراجعة طبيبكِ أو أخصائي العلاج الطبيعي في حال وجود أي حالة صحية أو مرض مزمن." data-en="Note: Plans are general nutrition and exercise guides, not medical or clinical advice. Consult your doctor or specialist for medical or chronic conditions.">تنويه: الخطط المقدمة هي خطط تنظيم غذائي وتمارين عامة/إرشادية وليست استشارة طبية أو علاجية، ويُفضّل مراجعة طبيبكِ أو أخصائي العلاج الطبيعي في حال وجود أي حالة صحية أو مرض مزمن.</div>
+        <div class="note-box" data-ar="تنويه: الخطط والمقالات المقدمة هي معلومات وتنظيم غذائي وتمارين عامة/إرشادية وليست استشارة طبية أو علاجية، ويُفضّل مراجعة طبيبكِ أو أخصائي العلاج الطبيعي في حال وجود أي حالة صحية أو مرض مزمن." data-en="Note: Plans and articles are general nutrition and exercise guides, not medical or clinical advice. Consult your doctor or specialist for medical or chronic conditions.">تنويه: الخطط والمقالات المقدمة هي معلومات وتنظيم غذائي وتمارين عامة/إرشادية وليست استشارة طبية أو علاجية، ويُفضّل مراجعة طبيبكِ أو أخصائي العلاج الطبيعي في حال وجود أي حالة صحية أو مرض مزمن.</div>
       </div>
 
       <div style="text-align:center;">
@@ -464,7 +497,67 @@
     </div>
   </section>
 
-  <section id="order">
+  <section id="articles">
+    <div class="wrap">
+      <h2 data-ar="مقالات صحية تهمّك" data-en="Helpful Health Articles">مقالات صحية تهمّك</h2>
+      <div class="articles-grid">
+        <div class="article-card">
+          <div>
+            <span class="art-tag" data-ar="🌿 موازنة الهرمونات" data-en="🌿 Hormone Balance">🌿 موازنة الهرمونات</span>
+            <h3 data-ar="توازن الكورتيزول والإنسولين قبل الحمل" data-en="Balancing Cortisol & Insulin Before Pregnancy">توازن الكورتيزول والإنسولين قبل الحمل</h3>
+            <p data-ar="ارتفاع التوتر وتذبذب السكر يرهقان الجسم ويؤثران على استقرار الهرمونات. ترتيب الوجبات والنوم الكافي يهيئان جسمك بهدوء." data-en="Chronic stress and blood sugar spikes disrupt hormone stability. Consistent meals and restful sleep prepare your body gently.">ارتفاع التوتر وتذبذب السكر يرهقان الجسم ويؤثران على استقرار الهرمونات. ترتيب الوجبات والنوم الكافي يهيئان جسمك بهدوء.</p>
+          </div>
+          <button class="btn out read-art" type="button" data-art="hormones" data-ar="اقرئي المقال" data-en="Read Article">اقرئي المقال</button>
+        </div>
+
+        <div class="article-card">
+          <div>
+            <span class="art-tag" data-ar="⚖️ الوزن الزائد والظهر" data-en="⚖️ Excess Weight & Back">⚖️ الوزن الزائد والظهر</span>
+            <h3 data-ar="تأثير الوزن الزائد على الهرمونات وألم الظهر" data-en="How Excess Weight Affects Hormones & Back Pain">تأثير الوزن الزائد على الهرمونات وألم الظهر</h3>
+            <p data-ar="الوزن الزائد يزيد الضغط المباشر على فقرات أسفل الظهر ويرفع مقاومة الإنسولين، لذلك التدرج الصحي يريح ظهرك وهرموناتك معاً." data-en="Excess weight adds direct load on the lower back and increases insulin resistance, making gradual weight management doubly protective.">الوزن الزائد يزيد الضغط المباشر على فقرات أسفل الظهر ويرفع مقاومة الإنسولين، لذلك التدرج الصحي يريح ظهرك وهرموناتك معاً.</p>
+          </div>
+          <button class="btn out read-art" type="button" data-art="weight" data-ar="اقرئي المقال" data-en="Read Article">اقرئي المقال</button>
+        </div>
+
+        <div class="article-card">
+          <div>
+            <span class="art-tag" data-ar="🥗 الرياضة والتغذية" data-en="🥗 Exercise & Nutrition">🥗 الرياضة والتغذية</span>
+            <h3 data-ar="الرياضة الذكية والتغذية من أكل البيت" data-en="Smart Exercise & Everyday Home Nutrition">الرياضة الذكية والتغذية من أكل البيت</h3>
+            <p data-ar="ما تحتاجين أكلات معقدة أو تمارين قاسية؛ دمج البروتين والألياف من البيت مع حركة لطيفة يعطي نتائج مستمرة بدون إرهاق." data-en="You do not need fancy foods or harsh workouts; combining home protein and fiber with gentle movement builds lasting results.">ما تحتاجين أكلات معقدة أو تمارين قاسية؛ دمج البروتين والألياف من البيت مع حركة لطيفة يعطي نتائج مستمرة بدون إرهاق.</p>
+          </div>
+          <button class="btn out read-art" type="button" data-art="fitness" data-ar="اقرئي المقال" data-en="Read Article">اقرئي المقال</button>
+        </div>
+
+        <div class="article-card">
+          <div>
+            <span class="art-tag" data-ar="🤰 فترة الحمل" data-en="🤰 Pregnancy Care">🤰 فترة الحمل</span>
+            <h3 data-ar="تغذية مريحة وحركة آمنة أثناء الحمل" data-en="Comfortable Nutrition & Safe Movement in Pregnancy">تغذية مريحة وحركة آمنة أثناء الحمل</h3>
+            <p data-ar="التركيز على جودة الأكل المتوفر وتقسيم الوجبات يخفف الثقل والتعب، مع اختيار تمارين لطيفة تحافظ على مرونة الجسم وراحة الظهر." data-en="Focusing on meal quality and gentle pacing reduces fatigue while safe movements support comfort and back stability.">التركيز على جودة الأكل المتوفر وتقسيم الوجبات يخفف الثقل والتعب، مع اختيار تمارين لطيفة تحافظ على مرونة الجسم وراحة الظهر.</p>
+          </div>
+          <button class="btn out read-art" type="button" data-art="pregnancy" data-ar="اقرئي المقال" data-en="Read Article">اقرئي المقال</button>
+        </div>
+
+        <div class="article-card">
+          <div>
+            <span class="art-tag" data-ar="🌷 ما بعد الولادة" data-en="🌷 Postpartum Recovery">🌷 ما بعد الولادة</span>
+            <h3 data-ar="العودة التدريجية بعد الولادة بدون استعجال" data-en="Gradual Postpartum Recovery Without Rushing">العودة التدريجية بعد الولادة بدون استعجال</h3>
+            <p data-ar="جسمك بعد الولادة يحتاج ترميم وتغذية مغذية قبل أي مجهود عالي، مع تقوية لطيفة للجذع والظهر خطوة بخطوة." data-en="Your postpartum body needs nourishment and gentle core/back rebuilding before intense training.">جسمك بعد الولادة يحتاج ترميم وتغذية مغذية قبل أي مجهود عالي، مع تقوية لطيفة للجذع والظهر خطوة بخطوة.</p>
+          </div>
+          <button class="btn out read-art" type="button" data-art="postpartum" data-ar="اقرئي المقال" data-en="Read Article">اقرئي المقال</button>
+        </div>
+
+        <div class="article-card">
+          <div>
+            <span class="art-tag" data-ar="🔙 حماية الظهر" data-en="🔙 Back Protection">🔙 حماية الظهر</span>
+            <h3 data-ar="ليش نختار التمارين بعناية للي تعاني من ألم الظهر؟" data-en="Why Exercise Selection Matters for Back Pain">ليش نختار التمارين بعناية للي تعاني من ألم الظهر؟</h3>
+            <p data-ar="الحركات العشوائية أو القفز قد تزيد شد أسفل الظهر، بينما التمارين المدروسة تقوي العضلات الداعمة للعمود الفقري بأمان." data-en="Random high-impact moves can aggravate lower back tension, whereas targeted gentle exercises safely strengthen spinal support.">الحركات العشوائية أو القفز قد تزيد شد أسفل الظهر، بينما التمارين المدروسة تقوي العضلات الداعمة للعمود الفقري بأمان.</p>
+          </div>
+          <button class="btn out read-art" type="button" data-art="back" data-ar="اقرئي المقال" data-en="Read Article">اقرئي المقال</button>
+        </div>
+      </div>
+    </div>
+  </section>
+    <section id="order">
     <div class="wrap">
       <h2 data-ar="شنو الأكل المتوفر بالبيت والحالة الصحية؟" data-en="What Home Foods & Health Conditions Do You Have?">شنو الأكل المتوفر بالبيت والحالة الصحية؟</h2>
       <form id="reqForm" action="https://formspree.io/f/xoedgjjd" method="POST">
@@ -589,6 +682,18 @@
     </div>
   </div>
 
+  <div class="modal-bg" id="articleModal">
+    <div class="modal-box">
+      <span class="art-tag" id="artModalTag"></span>
+      <h2 id="artModalTitle" style="margin-bottom:10px; font-size:22px;"></h2>
+      <p id="artModalBody" style="font-size:15px; color:#4b2833; white-space:pre-line;"></p>
+      <div class="modal-actions">
+        <a class="btn" href="#packages" id="artToPkgBtn">اختاري باقتك الآن</a>
+        <button class="btn out" id="closeArtBtn" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     let lang = "ar";
     const cart = [];
@@ -602,6 +707,83 @@
     const selectedPackageInput = document.getElementById("selectedPackageInput");
     const quickChoicesInput = document.getElementById("quickChoicesInput");
     const serviceSelect = document.getElementById("serviceSelect");
+
+    const articleModal = document.getElementById("articleModal");
+    const artModalTag = document.getElementById("artModalTag");
+    const artModalTitle = document.getElementById("artModalTitle");
+    const artModalBody = document.getElementById("artModalBody");
+    const artToPkgBtn = document.getElementById("artToPkgBtn");
+    const closeArtBtn = document.getElementById("closeArtBtn");
+
+    const articlesData = {
+      hormones: {
+        tagAr: "🌿 موازنة الهرمونات",
+        tagEn: "🌿 Hormone Balance",
+        titleAr: "توازن الكورتيزول والإنسولين قبل الحمل",
+        titleEn: "Balancing Cortisol & Insulin Before Pregnancy",
+        bodyAr: "عندما يرتفع هرمون التوتر (الكورتيزول) باستمرار أو تتذبذب مستويات السكر والإنسولين بسبب الحرمان القاسي أو السكريات السريعة، يدخل الجسم في حالة إجهاد تؤثر على انتظام الدورة وتهيئة الجسم للحمل.\n\nالخطوة العملية تبدأ بتناول وجبات متوازنة من أكل البيت تحتوي على بروتين وألياف وكارب معقد، مع تقليل التوتر وتحسين النوم، وممارسة رياضة خفيفة منتظمة تساعد الجسم على استعادة توازنه بهدوء.",
+        bodyEn: "When stress hormone (cortisol) stays elevated or blood sugar and insulin fluctuate from extreme dieting or refined sugars, the body stays under strain that affects cycle regularity and pre-pregnancy readiness.\n\nA practical start is eating balanced home meals combining protein, fiber, and complex carbs, improving sleep, and doing gentle regular exercise."
+      },
+      weight: {
+        tagAr: "⚖️ الوزن الزائد والظهر",
+        tagEn: "⚖️ Excess Weight & Back",
+        titleAr: "تأثير الوزن الزائد على الهرمونات وألم الظهر",
+        titleEn: "How Excess Weight Affects Hormones & Back Pain",
+        bodyAr: "الوزن الزائد لا يؤثر فقط على الشكل الخارجي، بل يزيد الحمل الميكانيكي على فقرات أسفل الظهر والمفاصل، كما يرفع احتمالية مقاومة الإنسولين واضطراب توازن الهرمونات.\n\nالنزول التدريجي بالوزن من خلال أكل البيت الصحي والتمارين المناسبة للظهر يخفف الضغط على العمود الفقري ويحسن حساسية الإنسولين ونشاط الجسم بشكل ملحوظ دون إرهاق.",
+        bodyEn: "Excess weight adds mechanical load on the lower back and joints while increasing the likelihood of insulin resistance and hormonal imbalance.\n\nGradual weight loss through everyday nutritious home foods and back-safe exercise relieves spinal pressure and improves insulin sensitivity without exhausting your body."
+      },
+      fitness: {
+        tagAr: "🥗 الرياضة والتغذية",
+        tagEn: "🥗 Exercise & Nutrition",
+        titleAr: "الرياضة الذكية والتغذية من أكل البيت",
+        titleEn: "Smart Exercise & Everyday Home Nutrition",
+        bodyAr: "أكبر سبب يخلّي كثير من البنات يتركون الأنظمة الصحية هو تعقيد الوصفات أو التمارين القاسية التي تسبب تعب وإصابات.\n\nالتغذية الناجحة تعتمد على ترتيب المتوفر في ثلاجتك (بيض، دجاج، أجبان، خضار، شوفان، رز) بكميات متوازنة، مع تمارين ذكية ترفع اللياقة وتشد الجسم تدريجياً بدون إرهاق.",
+        bodyEn: "The main reason many women quit healthy routines is overly complicated recipes or harsh workouts that cause burnout.\n\nSustainable nutrition organizes what you already have at home (eggs, chicken, dairy, veggies, oats, rice) in balanced portions alongside smart, progressive workouts."
+      },
+      pregnancy: {
+        tagAr: "🤰 فترة الحمل",
+        tagEn: "🤰 Pregnancy Care",
+        titleAr: "تغذية مريحة وحركة آمنة أثناء الحمل",
+        titleEn: "Comfortable Nutrition & Safe Movement in Pregnancy",
+        bodyAr: "خلال الحمل تتغير احتياجات الجسم ويزيد الثقل على أسفل الظهر. التركيز على وجبات خفيفة ومغذية من أكل البيت يساعد على استقرار الطاقة وتقليل الإرهاق.\n\nكما أن اختيار تمارين آمنة ومناسبة للحمل يحافظ على مرونة الجسم ويخفف شد الظهر، مع ضرورة متابعة الطبيب المختص دائماً.",
+        bodyEn: "During pregnancy, nutritional needs shift and lower-back load increases. Light, nourishing home meals stabilize energy and reduce fatigue, while pregnancy-safe movements support mobility and back comfort alongside your doctor's guidance."
+      },
+      postpartum: {
+        tagAr: "🌷 ما بعد الولادة",
+        tagEn: "🌷 Postpartum Recovery",
+        titleAr: "العودة التدريجية بعد الولادة بدون استعجال",
+        titleEn: "Gradual Postpartum Recovery Without Rushing",
+        bodyAr: "بعد الولادة يمر الجسم بمرحلة تعافي وتغيرات هرمونية وقلة نوم. الاستعجال بالدايت القاسي أو التمارين العنيفة يرهق الجسم ويؤثر على الظهر وعضلات البطن.\n\nالأفضل البدء بتغذية متكاملة من البيت تعيد للجسم طاقته مع تمارين لطيفة تراعي الظهر وتعيد اللياقة خطوة بخطوة.",
+        bodyEn: "After childbirth, the body goes through recovery, hormonal shifts, and sleep disruption. Rushing into strict diets or intense workouts strains the back and core. Nourishing home meals paired with gentle back-friendly exercises rebuild strength step by step."
+      },
+      back: {
+        tagAr: "🔙 حماية الظهر",
+        tagEn: "🔙 Back Protection",
+        titleAr: "ليش نختار التمارين بعناية للي تعاني من ألم الظهر؟",
+        titleEn: "Why Exercise Selection Matters for Back Pain",
+        bodyAr: "من تعاني من ألم في أسفل أو أعلى الظهر تحتاج تمارين تقوّي العضلات الداعمة للجذع والحوض بدون ضغط مفاجئ أو قفز أو انحناءات خاطئة.\n\nلذلك نراعي وجود ألم الظهر عند ترتيب التمارين حتى تستفيدين من الرياضة في تنشيط الجسم ونزول الوزن بأمان وراحة.",
+        bodyEn: "Anyone experiencing lower or upper back discomfort needs exercises that strengthen core and hip support without sudden impact, jumping, or awkward spinal strain. Factoring in back pain ensures you gain the benefits of exercise safely and comfortably."
+      }
+    };
+
+    document.querySelectorAll(".read-art").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = articlesData[btn.dataset.art];
+        if (!item) return;
+        artModalTag.textContent = lang === "ar" ? item.tagAr : item.tagEn;
+        artModalTitle.textContent = lang === "ar" ? item.titleAr : item.titleEn;
+        artModalBody.textContent = lang === "ar" ? item.bodyAr : item.bodyEn;
+        artToPkgBtn.textContent = lang === "ar" ? "اختاري باقتك الآن" : "Choose Your Plan";
+        closeArtBtn.textContent = lang === "ar" ? "إغلاق" : "Close";
+        articleModal.classList.add("open");
+      });
+    });
+
+    closeArtBtn.addEventListener("click", () => articleModal.classList.remove("open"));
+    artToPkgBtn.addEventListener("click", () => articleModal.classList.remove("open"));
+    articleModal.addEventListener("click", (e) => {
+      if (e.target === articleModal) articleModal.classList.remove("open");
+    });
 
     function syncQuickChoices() {
       const groups = ["fruits", "protein", "veggies", "carbs", "dairy", "health"];
