@@ -91,6 +91,7 @@
       border-radius: 12px;
       display: inline-block;
       box-shadow: 0 4px 14px rgba(181, 56, 96, 0.16);
+      text-align: center;
     }
     .btn:hover { filter: brightness(0.96); }
     .btn.out {
@@ -340,6 +341,7 @@
     }
 
     #status { color: #a82b52; font-size: 14px; font-weight: bold; min-height: 20px; }
+
     footer {
       border-top: 1.5px solid #dfb056;
       background: #fff9fb;
@@ -352,7 +354,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(58, 32, 40, 0.48);
+      background: rgba(58, 32, 40, 0.52);
       justify-content: center;
       align-items: center;
       padding: 16px;
@@ -360,13 +362,14 @@
     }
     .modal-bg.open { display: flex; }
     .modal-box {
-      width: min(520px, 100%);
-      max-height: 85vh;
+      width: min(540px, 100%);
+      max-height: 88vh;
       overflow-y: auto;
       background: #ffffff;
-      border: 1.5px solid #dfb056;
-      border-radius: 18px;
-      padding: 22px;
+      border: 2px solid #dfb056;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(70, 26, 40, 0.22);
     }
     .cart-item {
       display: flex;
@@ -391,6 +394,55 @@
       gap: 10px;
       margin-top: 16px;
       flex-wrap: wrap;
+    }
+
+    /* ستايل نافذة طريقة الدفع داخل / خارج الكويت */
+    .region-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .region-btn {
+      background: #fff9fb;
+      border: 1.5px solid #e3b760;
+      color: #5b2638;
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s ease;
+    }
+    .region-btn.active {
+      background: linear-gradient(135deg, #d4557e, #b53860);
+      color: #ffffff;
+      border-color: #cfa045;
+      box-shadow: 0 4px 12px rgba(181, 56, 96, 0.2);
+    }
+    .pay-details-card {
+      background: #fffaf2;
+      border: 1.5px solid #dfb056;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 14px;
+      color: #46232e;
+    }
+    .pay-details-card ul {
+      margin: 8px 0 0;
+      padding-right: 18px;
+      padding-left: 18px;
+    }
+    .pay-details-card li { margin-bottom: 6px; }
+    .summary-pill {
+      background: #fff3f7;
+      border: 1px solid #e7b8c7;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: #5e2236;
+      font-weight: bold;
     }
 
     [dir="ltr"] body { text-align: left; }
@@ -451,7 +503,7 @@
           <span class="logo-sub">to fit</span>
         </div>
         <div style="font-weight:bold; color:#5b2638; font-size:15px;" data-ar="خطة من أكل بيتك وعلى قد ظهرك" data-en="Available Home Foods & Back-Safe Moves">خطة من أكل بيتك وعلى قد ظهرك</div>
-        <div style="font-size:13px; color:#754e5b;" data-ar="اختيار سريع بالأيقونات + متابعة عبر الإيميل" data-en="Quick icon selection + email follow-up">اختيار سريع بالأيقونات + متابعة عبر الإيميل</div>
+        <div style="font-size:13px; color:#754e5b;" data-ar="متاح للطلب من داخل وخارج الكويت عبر الإيميل" data-en="Available inside & outside Kuwait via email">متاح للطلب من داخل وخارج الكويت عبر الإيميل</div>
       </div>
     </div>
   </section>
@@ -561,7 +613,7 @@
     <div class="wrap">
       <h2 data-ar="شنو الأكل المتوفر بالبيت والحالة الصحية؟" data-en="What Home Foods & Health Conditions Do You Have?">شنو الأكل المتوفر بالبيت والحالة الصحية؟</h2>
       <form id="reqForm" action="https://formspree.io/f/xoedgjjd" method="POST">
-        <input type="hidden" id="selectedPackageInput" name="selected_package" value="None (Custom request)" />
+        <input type="hidden" id="selectedPackageInput" name="selected_package" value="Pre-Pregnancy Prep Pack" />
         <input type="hidden" id="quickChoicesInput" name="home_foods_and_health" value="" />
 
         <div class="row">
@@ -656,11 +708,14 @@
             <option value="English">English / الإنجليزية</option>
             <option value="Both">كلاهما / Both</option>
           </select>
-          <input name="location" placeholder="مكان الإقامة / Location (داخل أو خارج الكويت)" />
+          <select id="regionSelect" name="customer_region">
+            <option value="Inside Kuwait">داخل الكويت / Inside Kuwait</option>
+            <option value="Outside Kuwait">خارج الكويت / Outside Kuwait</option>
+          </select>
         </div>
 
-        <textarea id="detailsBox" name="details" placeholder="ملاحظات إضافية إذا حابة (أكل إضافي متوفر، وقت يناسبك للتمارين، إلخ)... / Any extra notes..."></textarea>
-        <button class="btn" id="sendBtn" type="submit" data-ar="إرسال الطلب" data-en="Send Request">إرسال الطلب</button>
+        <textarea id="detailsBox" name="details" placeholder="ملاحظات إضافية إذا حابة (اسم الدولة إذا خارج الكويت، أكل إضافي متوفر، وقت يناسبك للتمارين)... / Any extra notes..."></textarea>
+        <button class="btn" id="sendBtn" type="submit" data-ar="إرسال الطلب وعرض طريقة الدفع" data-en="Submit Request & View Payment">إرسال الطلب وعرض طريقة الدفع</button>
         <div id="status"></div>
       </form>
     </div>
@@ -670,6 +725,7 @@
     <div class="wrap">From 0 to Fit — © 2026</div>
   </footer>
 
+  <!-- نافذة السلة -->
   <div class="modal-bg" id="cartModal">
     <div class="modal-box">
       <h2 id="cartTitle" style="margin-bottom:10px;">سلة المشتريات</h2>
@@ -682,6 +738,7 @@
     </div>
   </div>
 
+  <!-- نافذة المقالات -->
   <div class="modal-bg" id="articleModal">
     <div class="modal-box">
       <span class="art-tag" id="artModalTag"></span>
@@ -690,6 +747,26 @@
       <div class="modal-actions">
         <a class="btn" href="#packages" id="artToPkgBtn">اختاري باقتك الآن</a>
         <button class="btn out" id="closeArtBtn" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة طريقة الدفع (داخل أو خارج الكويت) -->
+  <div class="modal-bg" id="paymentModal">
+    <div class="modal-box">
+      <span class="art-tag" id="payModalBadge">✅ تم استلام طلبك بنجاح</span>
+      <h2 id="payModalTitle" style="margin-bottom:8px; font-size:22px;">اختاري موقعكِ لمعرفة طريقة الدفع</h2>
+      <div class="summary-pill" id="payOrderSummary"></div>
+
+      <div class="region-tabs">
+        <button type="button" class="region-btn active" id="tabKuwait">🇰🇼 داخل الكويت</button>
+        <button type="button" class="region-btn" id="tabOutside">🌍 خارج الكويت</button>
+      </div>
+
+      <div class="pay-details-card" id="payInstructionsBox"></div>
+
+      <div class="modal-actions">
+        <button class="btn" id="closePayModalBtn" type="button" style="width:100%;">تم، سأنتظر رسالة التأكيد على الإيميل</button>
       </div>
     </div>
   </div>
@@ -707,6 +784,7 @@
     const selectedPackageInput = document.getElementById("selectedPackageInput");
     const quickChoicesInput = document.getElementById("quickChoicesInput");
     const serviceSelect = document.getElementById("serviceSelect");
+    const regionSelect = document.getElementById("regionSelect");
 
     const articleModal = document.getElementById("articleModal");
     const artModalTag = document.getElementById("artModalTag");
@@ -714,6 +792,88 @@
     const artModalBody = document.getElementById("artModalBody");
     const artToPkgBtn = document.getElementById("artToPkgBtn");
     const closeArtBtn = document.getElementById("closeArtBtn");
+
+    const paymentModal = document.getElementById("paymentModal");
+    const payModalBadge = document.getElementById("payModalBadge");
+    const payModalTitle = document.getElementById("payModalTitle");
+    const payOrderSummary = document.getElementById("payOrderSummary");
+    const tabKuwait = document.getElementById("tabKuwait");
+    const tabOutside = document.getElementById("tabOutside");
+    const payInstructionsBox = document.getElementById("payInstructionsBox");
+    const closePayModalBtn = document.getElementById("closePayModalBtn");
+
+    let activePayRegion = "kuwait";
+
+    function renderPaymentInstructions() {
+      if (lang === "ar") {
+        payModalBadge.textContent = "✅ تم استلام طلبك بنجاح";
+        payModalTitle.textContent = "اختاري موقعكِ لمعرفة طريقة الدفع";
+        tabKuwait.textContent = "🇰🇼 داخل الكويت";
+        tabOutside.textContent = "🌍 خارج الكويت";
+        closePayModalBtn.textContent = "تم، سأنتظر رسالة التأكيد على الإيميل";
+
+        if (activePayRegion === "kuwait") {
+          payInstructionsBox.innerHTML = `
+            <strong>طريقة الدفع داخل الكويت:</strong>
+            <ul>
+              <li><strong>الخطوة 1:</strong> سيصلكِ إيميل لتأكيد طلبكِ مرفق معه رقم <strong>ومض (WAMD)</strong> أو بيانات التحويل البنكي المحلي في الكويت.</li>
+              <li><strong>الخطوة 2:</strong> بعد إتمام التحويل وإرسال صورة الإيصال رداً على الإيميل، يتم إرسال ملف خطتكِ الخاصة مباشرة إلى بريدكِ الإلكتروني.</li>
+            </ul>
+          `;
+        } else {
+          payInstructionsBox.innerHTML = `
+            <strong>طريقة الدفع من خارج الكويت (دول الخليج والعالم):</strong>
+            <ul>
+              <li><strong>الخطوة 1:</strong> سيصلكِ إيميل لتأكيد طلبكِ مع بيانات <strong>التحويل البنكي الدولي (IBAN / SWIFT)</strong> أو وسيلة التحويل المناسبة لدولتكِ (بما يعادل المبلغ بالدينار الكويتي).</li>
+              <li><strong>الخطوة 2:</strong> بعد إتمام التحويل وإرفاق إيصال العملية على الإيميل، نجهز لكِ ملف خطتكِ الكاملة ونرسله لبريدكِ الإلكتروني مباشرة.</li>
+            </ul>
+          `;
+        }
+      } else {
+        payModalBadge.textContent = "✅ Request Received Successfully";
+        payModalTitle.textContent = "Select Your Location for Payment Details";
+        tabKuwait.textContent = "🇰🇼 Inside Kuwait";
+        tabOutside.textContent = "🌍 Outside Kuwait";
+        closePayModalBtn.textContent = "Got it, I will check my email";
+
+        if (activePayRegion === "kuwait") {
+          payInstructionsBox.innerHTML = `
+            <strong>Payment Method Inside Kuwait:</strong>
+            <ul>
+              <li><strong>Step 1:</strong> You will receive a confirmation email with our <strong>WAMD</strong> number or local Kuwait bank transfer details.</li>
+              <li><strong>Step 2:</strong> Once you transfer the amount and reply with the receipt, your customized plan PDF will be sent straight to your email.</li>
+            </ul>
+          `;
+        } else {
+          payInstructionsBox.innerHTML = `
+            <strong>Payment Method Outside Kuwait (GCC & Worldwide):</strong>
+            <ul>
+              <li><strong>Step 1:</strong> You will receive a confirmation email with <strong>International Bank Transfer (IBAN / SWIFT)</strong> details or an available transfer option for your country (equivalent to the KWD amount).</li>
+              <li><strong>Step 2:</strong> After completing the transfer and replying with your receipt, your complete customized plan will be sent to your email.</li>
+            </ul>
+          `;
+        }
+      }
+    }
+
+    tabKuwait.addEventListener("click", () => {
+      activePayRegion = "kuwait";
+      tabKuwait.classList.add("active");
+      tabOutside.classList.remove("active");
+      renderPaymentInstructions();
+    });
+
+    tabOutside.addEventListener("click", () => {
+      activePayRegion = "outside";
+      tabOutside.classList.add("active");
+      tabKuwait.classList.remove("active");
+      renderPaymentInstructions();
+    });
+
+    closePayModalBtn.addEventListener("click", () => paymentModal.classList.remove("open"));
+    paymentModal.addEventListener("click", (e) => {
+      if (e.target === paymentModal) paymentModal.classList.remove("open");
+    });
 
     const articlesData = {
       hormones: {
@@ -745,7 +905,7 @@
         tagEn: "🤰 Pregnancy Care",
         titleAr: "تغذية مريحة وحركة آمنة أثناء الحمل",
         titleEn: "Comfortable Nutrition & Safe Movement in Pregnancy",
-        bodyAr: "خلال الحمل تتغير احتياجات الجسم ويزيد الثقل على أسفل الظهر. التركيز على وجبات خفيفة ومغذية من أكل البيت يساعد على استقرار الطاقة وتقليل الإرهاق.\n\nكما أن اختيار تمارين آمنة ومناسبة للحمل يحافظ على مرونة الجسم ويخفف شد الظهر، مع ضرورة متابعة الطبيب المختص دائماً.",
+        bodyAr: "خلال الحمل تتغير احتياجات الجسم ويزيد الثقل على أسفل الظهر. التركيز على جودة الأكل المتوفر وتقسيم الوجبات يساعد على استقرار الطاقة وتقليل الإرهاق.\n\nكما أن اختيار تمارين آمنة ومناسبة للحمل يحافظ على مرونة الجسم ويخفف شد الظهر، مع ضرورة متابعة الطبيب المختص دائماً.",
         bodyEn: "During pregnancy, nutritional needs shift and lower-back load increases. Light, nourishing home meals stabilize energy and reduce fatigue, while pregnancy-safe movements support mobility and back comfort alongside your doctor's guidance."
       },
       postpartum: {
@@ -804,7 +964,7 @@
 
     function syncSelectedPackage() {
       if (cart.length === 0) {
-        selectedPackageInput.value = "None (Custom request)";
+        selectedPackageInput.value = serviceSelect.value;
         return;
       }
       const total = cart.reduce((sum, item) => sum + item.price, 0);
@@ -872,6 +1032,7 @@
       });
       document.getElementById("langBtn").textContent = lang === "ar" ? "English" : "العربية";
       renderCart();
+      renderPaymentInstructions();
     });
 
     document.querySelectorAll(".add").forEach((btn) => {
@@ -910,10 +1071,24 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const chosenPkg = serviceSelect.value;
+      const chosenRegion = regionSelect.value;
+      const pkgNamesAr = {
+        "Pre-Pregnancy Prep Pack": "باقة التهيئة للحمل (4 د.ك)",
+        "Pregnancy Plan": "باقة الحوامل (2 د.ك)",
+        "Postpartum Plan": "باقة ما بعد الولادة (2 د.ك)"
+      };
+      const pkgNamesEn = {
+        "Pre-Pregnancy Prep Pack": "Pre-Pregnancy Prep Pack (4 KWD)",
+        "Pregnancy Plan": "Pregnancy Plan (2 KWD)",
+        "Postpartum Plan": "Postpartum Plan (2 KWD)"
+      };
+
       syncSelectedPackage();
       syncQuickChoices();
       sendBtn.disabled = true;
-      statusBox.textContent = lang === "ar" ? "جاري الإرسال..." : "Sending...";
+      statusBox.textContent = lang === "ar" ? "جاري تسجيل طلبك..." : "Sending your request...";
+
       try {
         const res = await fetch(form.action, {
           method: "POST",
@@ -926,9 +1101,25 @@
           cart.length = 0;
           renderCart();
           syncQuickChoices();
-          statusBox.textContent = lang === "ar"
-            ? "تم إرسال طلبك بنجاح! سنتواصل معكِ عبر الإيميل."
-            : "Request sent successfully! We will follow up via email.";
+          statusBox.textContent = "";
+
+          // ضبط التبويب الافتراضي في نافذة الدفع بناءً على اختيار الزبونة
+          if (chosenRegion === "Outside Kuwait") {
+            activePayRegion = "outside";
+            tabOutside.classList.add("active");
+            tabKuwait.classList.remove("active");
+          } else {
+            activePayRegion = "kuwait";
+            tabKuwait.classList.add("active");
+            tabOutside.classList.remove("active");
+          }
+
+          payOrderSummary.textContent = lang === "ar"
+            ? `الباقة المختارة: ${pkgNamesAr[chosenPkg] || chosenPkg}`
+            : `Selected Plan: ${pkgNamesEn[chosenPkg] || chosenPkg}`;
+
+          renderPaymentInstructions();
+          paymentModal.classList.add("open");
         } else {
           statusBox.textContent = lang === "ar"
             ? "حدث خطأ أثناء الإرسال."
